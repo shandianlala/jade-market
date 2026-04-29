@@ -1,0 +1,96 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Java 服务运行中</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            line-height: 1.6;
+            color: #333;
+            background-color: #f8f9fa;
+            padding: 20px;
+            max-width: 800px;
+            margin: 0 auto;
+        }
+        .container {
+            background-color: white;
+            border-radius: 8px;
+            padding: 40px;
+            box-shadow: 0 2px 10px rgba(0, 0, 0, 0.1);
+            text-align: center;
+        }
+        h1 {
+            color: #2c3e50;
+            margin-bottom: 20px;
+            font-size: 2.5rem;
+        }
+        p {
+            margin-bottom: 20px;
+            font-size: 1.1rem;
+            color: #7f8c8d;
+        }
+        .status {
+            display: inline-block;
+            background-color: #27ae60;
+            color: white;
+            padding: 8px 16px;
+            border-radius: 20px;
+            font-size: 0.9rem;
+            margin-bottom: 30px;
+        }
+        .info {
+            text-align: left;
+            background-color: #f8f9fa;
+            padding: 20px;
+            border-radius: 6px;
+            margin-top: 30px;
+            font-family: monospace;
+            font-size: 0.9rem;
+        }
+        .footer {
+            margin-top: 40px;
+            color: #95a5a6;
+            font-size: 0.9rem;
+        }
+    </style>
+</head>
+<body>
+<div class="container">
+    <h1>Java 服务运行中</h1>
+    <div class="status">运行正常</div>
+    <p>您的 Java 服务已成功启动并正在运行。</p>
+
+    <div class="info">
+        <div>服务器时间: <span id="server-time">2023-11-02 14:30:45</span></div>
+        <div>用户代理: <span id="user-agent"></span></div>
+        <div>IP 地址: <span id="ip-address">127.0.0.1</span></div>
+    </div>
+
+    <div class="footer">
+        <p>Java Service · Default Page</p>
+    </div>
+</div>
+
+<script>
+    // 更新客户端信息
+    document.getElementById('user-agent').textContent = navigator.userAgent;
+
+    // 更新时间
+    function updateTime() {
+        const now = new Date();
+        const timeStr = now.toLocaleString('zh-CN');
+        document.getElementById('server-time').textContent = timeStr;
+    }
+
+    updateTime();
+    setInterval(updateTime, 1000);
+</script>
+</body>
+</html>

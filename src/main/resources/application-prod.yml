@@ -1,0 +1,13 @@
+spring:
+  datasource:
+    password: ****
+
+server:
+  port: 443
+  ssl:
+    key-store-password: ****
+    key-store-type: JKS
+    key-store: classpath:your-keystore.jks
+jwt:
+  secret: ****
+  expiration: 315360000000

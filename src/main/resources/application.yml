@@ -1,0 +1,43 @@
+
+
+spring:
+  application:
+    name: jade-market
+  autoconfigure:
+    exclude: org.springframework.boot.autoconfigure.security.servlet.UserDetailsServiceAutoConfiguration
+
+  datasource:
+    url: jdbc:mysql://localhost:3306/jade_market?useUnicode=true&characterEncoding=utf8&serverTimezone=Asia/Shanghai
+    username: root
+    password: ****
+    driver-class-name: com.mysql.cj.jdbc.Driver
+  
+  jpa:
+    hibernate:
+      ddl-auto: update
+    show-sql: false
+    properties:
+      hibernate:
+        dialect: org.hibernate.dialect.MySQL8Dialect
+        format_sql: true
+
+  servlet:
+    multipart:
+      max-file-size: 10MB
+      max-request-size: 10MB
+
+aliyun:
+  oss:
+    endpoint: oss-cn-shenzhen.aliyuncs.com
+    access-key-id: ****
+    access-key-secret: ****
+    bucket-name: jade-storage
+    custom-domain: https://your-custom-domain.com
+
+wechat:
+  app-id: ****
+  app-secret: ****
+
+jwt:
+  secret: ****
+  expiration: 86400000
